@@ -164,3 +164,19 @@ class RegistrationResponse(BaseModel):
     )
 
     model_config = ConfigDict(from_attributes=True)
+    # ---------------------------------------------------------------------------
+# Auth schemas
+# ---------------------------------------------------------------------------
+
+class UserCreate(BaseModel):
+    """Schema for registering a new API user."""
+
+    username: str = Field(..., min_length=3, max_length=100)
+    password: str = Field(..., min_length=6, max_length=100)
+
+
+class Token(BaseModel):
+    """Schema for JWT token response."""
+
+    access_token: str
+    token_type: str = "bearer"

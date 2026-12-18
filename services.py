@@ -69,7 +69,7 @@ def get_events(
         end = parsed_date.replace(hour=23, minute=59, second=59, microsecond=999999)
         query = query.filter(Event.date >= start, Event.date <= end)
 
-    return query.offset(skip).limit(limit).all()
+    return query.order_by(Event.id).offset(skip).limit(limit).all()
 
 
 def get_event(db: Session, event_id: int) -> Event:

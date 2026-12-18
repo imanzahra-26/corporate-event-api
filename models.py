@@ -2,16 +2,17 @@
 models.py
 ---------
 SQLAlchemy ORM models for the Corporate Event Management API.
-Defines the Event and Registration database tables.
+Defines the Event, Registration, and User database tables.
 """
 
 from datetime import datetime
 from sqlalchemy import (
+    Boolean,
     Column,
-    Integer,
-    String,
     DateTime,
     ForeignKey,
+    Integer,
+    String,
     UniqueConstraint,
 )
 from sqlalchemy.orm import relationship
@@ -80,3 +81,22 @@ class Registration(Base):
     __table_args__ = (
         UniqueConstraint("event_id", "employee_email", name="uq_event_email"),
     )
+
+
+class User(Base):
+    """
+    User table stores API users for JWT authentication.
+
+    Attributes:
+        id: Primary key user ID.
+        username: Unique username for login.
+        hashed_password: Bcrypt-hashed password (never store plain text).
+        is_active: Flag to enable/disable a user account.
+    """
+
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String(100), unique=True, nullable=False, index=True)
+    hashed_password = Column(String(255), nullable=False)
+    is_active = Column(Boolean, default=True, nullable=False)
